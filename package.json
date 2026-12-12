@@ -1,0 +1,39 @@
+{
+  "name": "mathbridge",
+  "version": "1.0.0",
+  "description": "Math Website for math90",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild src/main.jsx --bundle --jsx=automatic --outfile=dist/bundle.js",
+    "dev": "esbuild src/main.jsx --bundle --jsx=automatic --outfile=dist/bundle.js --servedir=. --serve=127.0.0.1:3000 --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zombieclinic/Mathbridge.git"
+  },
+  "keywords": [
+    "math",
+    "algebra",
+    "factoring",
+    "education",
+    "react",
+    "accessibility",
+    "practice",
+    "honors"
+  ],
+  "author": "ZombieClinic",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/zombieclinic/Mathbridge/issues"
+  },
+  "homepage": "https://github.com/zombieclinic/Mathbridge#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
