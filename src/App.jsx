@@ -1,15 +1,21 @@
 import { NavBar } from "./components/Navbar.jsx";
 import { SideBar } from "./components/SideBar.jsx";
 import { PracticeBox } from "./components/PraticeBox.jsx";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 
 function App() {
   const [selectedTopic, setSelectedTopic] = useState("");
+  const [theme, setTheme] = useState("light");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-bs-theme", theme);
+  }, [theme]);
 
   return (
     <div className="container-fluid">
       <div>
-        <NavBar />
+        <NavBar setTheme={setTheme}/>
       </div>
       <div className="row">
         <div className="col-md-3">
