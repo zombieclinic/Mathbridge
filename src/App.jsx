@@ -6,10 +6,13 @@ import { useState, useEffect } from "react";
 
 function App() {
   const [selectedTopic, setSelectedTopic] = useState("");
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("theme" || "light")
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-bs-theme", theme);
+    localStorage.setItem("theme", theme);
   }, [theme]);
 
   return (
