@@ -8,3 +8,9 @@ createRoot(document.getElementById('root')).render(
         <App />
     </StrictMode>,
 )
+
+if (location.hostname === '127.0.0.1') {
+    new EventSource('/esbuild').addEventListener('change', () => {
+        location.reload();
+    });
+}
