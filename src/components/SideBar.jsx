@@ -24,7 +24,7 @@ export function SideBar({ setSelectedTopic }) {
               <a
                 href="#"
                 className="list-group-item list-group-item-action"
-                onClick={() => setSelectedTopic("Greatest Common Factor (GCF")}
+                onClick={() => setSelectedTopic("Greatest Common Factor (GCF)")}
               >
                 Greatest Common Factor (GCF)
               </a>

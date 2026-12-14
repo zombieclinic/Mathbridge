@@ -3,11 +3,12 @@ import { SideBar } from "./components/SideBar.jsx";
 import { PracticeBox } from "./components/PraticeBox.jsx";
 import { useState, useEffect } from "react";
 
-
 function App() {
-  const [selectedTopic, setSelectedTopic] = useState("");
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("theme" || "light")
+  const [selectedTopic, setSelectedTopic] = useState(
+    () => localStorage.getItem("selectedTopic") || "",
+  );
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem("theme" || "light"),
   );
 
   useEffect(() => {
@@ -15,10 +16,14 @@ function App() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    localStorage.setItem("selectedTopic", selectedTopic);
+  }, [selectedTopic]);
+
   return (
     <div className="container-fluid">
       <div>
-        <NavBar setTheme={setTheme}/>
+        <NavBar setTheme={setTheme} />
       </div>
       <div className="row">
         <div className="col-md-3">
