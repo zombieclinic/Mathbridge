@@ -20,7 +20,7 @@ export function SideBar({ setSelectedTopic }) {
           data-bs-parent="#accordionExample"
         >
           <div className="accordion-body">
-            <div className="list-group">
+            <div className="list-group list-group-flush">
               <a
                 href="#"
                 className="list-group-item list-group-item-action"
@@ -90,7 +90,7 @@ export function SideBar({ setSelectedTopic }) {
           data-bs-parent="#accordionExample"
         >
           <div className="accordion-body">
-            <div className="list-group">
+            <div className="list-group list-group-flush">
               <a
                 href="#"
                 className="list-group-item list-group-item-action"
