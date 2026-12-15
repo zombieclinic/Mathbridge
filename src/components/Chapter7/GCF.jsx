@@ -3,44 +3,88 @@ import { useState } from "react";
 export function GCF() {
   const [question, setQuestion] = useState("find the GCF of 24 and 36");
   const [answer, setAnswer] = useState("");
+  const [correctAnswer, setCorrectAnswer] = useState("12");
+  const [feedback, setFeedback] = useState("");
 
+  //step one find GCF
   function findGCF(a, b) {
+    // takes to random numbers
     while (b !== 0) {
+      // checks if b = 0
       const remainder = a % b;
       a = b;
       b = remainder;
     }
     return a;
   }
+  // helper to formate exponents to look pritty
+  function formatTerm(number, letter, exponent) {
+    if (exponent === 0) {
+      return `${number}`;
+    }
 
+    const coefficient = number === 1 ? "" : number;
+    const power = exponent === 1 ? "" : "^" + exponent;
+
+    return `${coefficient}${letter}${power}`;
+  }
+  // This is the meat and potatos generates a math ?
   function generateQuestion() {
-    const gcfOneChance = 20;
-    const isGcfOne = Math.random() * 100 < gcfOneChance;
+    const gcfOneChance = 20; // Generates the chance of the gcf being 1
+    const isGcfOne = Math.random() * 100 < gcfOneChance; // takes the percent * by a random num between 0 and 1
+
     const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const letter = letters[Math.floor(Math.random() * letters.length)];
+    const letter = letters[Math.floor(Math.random() * letters.length)]; //first takes a random num between 0 and 1 * by letters .length and rounds down
+
     let numb1;
     let numb2;
 
     do {
-      numb1 = Math.floor(Math.random() * 100) + 1;
-      numb2 = Math.floor(Math.random() * 100) + 1;
+      numb1 = Math.floor(Math.random() * 100) + 1; //random num between 0 1 * 100 rounds down +1
+      numb2 = Math.floor(Math.random() * 100) + 1; //random num between 0 1 * 100 rounds down +1
     } while ((findGCF(numb1, numb2) === 1) !== isGcfOne);
+
     const exp1 = Math.floor(Math.random() * 5) + 1;
     const exp2 = Math.floor(Math.random() * 5) + 1;
+
     const operators = "+-";
     const operator = operators[Math.floor(Math.random() * operators.length)];
+
+    const gcfNumber = findGCF(numb1, numb2);
+    const gcfExponent = Math.min(exp1, exp2);
+
+    const newNumb1 = numb1 / gcfNumber;
+    const newNumb2 = numb2 / gcfNumber;
+    const newExp1 = exp1 - gcfExponent;
+    const newExp2 = exp2 - gcfExponent;
+
+    const gcf = formatTerm(gcfNumber, letter, gcfExponent);
+    const term1 = formatTerm(newNumb1, letter, newExp1);
+    const term2 = formatTerm(newNumb2, letter, newExp2);
+
+    setCorrectAnswer(`${gcf}(${term1}${operator}${term2})`);
 
     const problem = (
       <span>
         {numb1}
         {letter}
-        <sup>{exp1}</sup> {operator} {numb2}
+        <sup>{exp1 === 1 ? "" : exp1}</sup> {operator} {numb2}
         {letter}
-        <sup>{exp2}</sup>
+        <sup>{exp2 === 1 ? "" : exp2}</sup>
       </span>
     );
+
     setQuestion(problem);
     setAnswer("");
+    setFeedback("");
+  }
+
+  function checkAnswer() {
+    if (answer == correctAnswer) {
+      setFeedback("Correct!");
+    } else {
+      setFeedback("Incorrect! Try again.");
+    }
   }
 
   return (
@@ -53,6 +97,7 @@ export function GCF() {
             <label htmlFor="answerInput" className="form-label">
               Your Answer
             </label>
+
             <input
               type="text"
               className="form-control"
@@ -62,13 +107,17 @@ export function GCF() {
               onChange={(event) => setAnswer(event.target.value)}
             />
           </div>
-
+          <div>{feedback}</div>
           <div
             className="d-flex flex-wrap gap-2"
             role="group"
             aria-label="Practice controls"
           >
-            <button type="button" className="btn btn-primary">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={checkAnswer}
+            >
               Submit
             </button>
             <button
