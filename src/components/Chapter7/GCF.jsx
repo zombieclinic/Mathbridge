@@ -5,6 +5,8 @@ export function GCF() {
   const [answer, setAnswer] = useState("");
   const [correctAnswer, setCorrectAnswer] = useState("12");
   const [feedback, setFeedback] = useState("");
+  const [hints, setHints] = useState([]);
+  const [hintLevel, setHintLevel] = useState(0);
 
   //step one find GCF
   function findGCF(a, b) {
@@ -64,6 +66,18 @@ export function GCF() {
 
     setCorrectAnswer(`${gcf}(${term1}${operator}${term2})`);
 
+    setHints([
+  `Find the greatest common factor of ${numb1} and ${numb2}.`,
+  `Find the smallest exponent between ${exp1} and ${exp2}.`,
+  <span>
+    Divide both terms by {gcfNumber === 1 ? "" : gcfNumber}
+    {letter}
+    <sup>{gcfExponent === 1 ? "" : gcfExponent}</sup>.
+  </span>
+]);
+
+    setHintLevel(0);
+
     const problem = (
       <span>
         {numb1}
@@ -84,6 +98,12 @@ export function GCF() {
       setFeedback("Correct!");
     } else {
       setFeedback("Incorrect! Try again.");
+    }
+  }
+
+  function showHint() {
+    if (hintLevel < hints.length) {
+      setHintLevel(hintLevel + 1);
     }
   }
 
@@ -108,6 +128,11 @@ export function GCF() {
             />
           </div>
           <div>{feedback}</div>
+          {hints.slice(0, hintLevel).map((hint, index) => (
+            <div key={index}>
+              Hint {index + 1}: {hint}
+            </div>
+          ))}
           <div
             className="d-flex flex-wrap gap-2"
             role="group"
@@ -127,7 +152,12 @@ export function GCF() {
             >
               New Problem
             </button>
-            <button type="button" className="btn btn-primary">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={showHint}
+              disabled={hintLevel >= hints.length}
+            >
               Hint
             </button>
           </div>
