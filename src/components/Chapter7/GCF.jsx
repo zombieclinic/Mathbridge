@@ -1,13 +1,25 @@
 import { useState } from "react";
 import { MathDisplay } from "../MathDisplay.jsx";
+import { MathInput } from "../MathInput.jsx";
 
 export function GCF() {
   const [question, setQuestion] = useState("24x^4+36x^2");
   const [answer, setAnswer] = useState("12x^2(2x^2+3)");
   const [correctAnswer, setCorrectAnswer] = useState("12x^2(2x^2+3)");
   const [feedback, setFeedback] = useState("");
-  const [hints, setHints] = useState([]);
-  const [hintLevel, setHintLevel] = useState(0);
+  const [hints, setHints] = useState([
+    "Find the greatest common factor of 24 and 36.",
+    "Find the smallest exponent between 4 and 2.",
+    <div>
+      Divide both terms by the GCF, which is <MathDisplay formula="12x^2" />.
+      <MathDisplay
+        formula={String.raw`12x^2\left(\frac{24x^4}{12x^2}+\frac{36x^2}{12x^2}\right)`}
+        displayMode={true}
+      />
+    </div>,
+  ]);
+
+  const [hintLevel, setHintLevel] = useState(3);
   const [showSolution, setShowSolution] = useState(false);
 
   //step one find GCF
@@ -50,7 +62,7 @@ export function GCF() {
 
     const exp1 = Math.floor(Math.random() * 5) + 1;
     let exp2;
-    
+
     do {
       exp2 = Math.floor(Math.random() * 5) + 1;
     } while (exp1 === exp2);
@@ -122,14 +134,7 @@ export function GCF() {
               Your Answer
             </label>
 
-            <input
-              type="text"
-              className="form-control"
-              id="answerInput"
-              placeholder="Enter your answer"
-              value={answer}
-              onChange={(event) => setAnswer(event.target.value)}
-            />
+            <MathInput value={answer} onChange={setAnswer} />
           </div>
           <div>{feedback}</div>
           {hints.slice(0, hintLevel).map((hint, index) => (
