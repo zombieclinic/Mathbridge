@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { MathDisplay } from "../MathDisplay.jsx";
 
 export function GCF() {
-  const [question, setQuestion] = useState("find the GCF of 24 and 36");
-  const [answer, setAnswer] = useState("");
+  const [question, setQuestion] = useState("24x^4+36x^2");
+  const [answer, setAnswer] = useState("12x^2(2x^2+3)");
   const [correctAnswer, setCorrectAnswer] = useState("12");
   const [feedback, setFeedback] = useState("");
   const [hints, setHints] = useState([]);
@@ -78,15 +79,7 @@ export function GCF() {
 
     setHintLevel(0);
 
-    const problem = (
-      <span>
-        {numb1}
-        {letter}
-        <sup>{exp1 === 1 ? "" : exp1}</sup> {operator} {numb2}
-        {letter}
-        <sup>{exp2 === 1 ? "" : exp2}</sup>
-      </span>
-    );
+    const problem = `${formatTerm(numb1, letter, exp1)} ${operator} ${formatTerm(numb2, letter, exp2)}`;
 
     setQuestion(problem);
     setAnswer("");
@@ -110,8 +103,9 @@ export function GCF() {
   return (
     <div>
       <h3>Find the greatest common factor of:</h3>
+      
       <div>
-        <div>{question}</div>
+        <MathDisplay formula={question} displayMode={true} />
         <form>
           <div className="mb-3">
             <label htmlFor="answerInput" className="form-label">
