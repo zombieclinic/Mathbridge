@@ -109,6 +109,8 @@ export function GCF() {
   }
 
   function checkAnswer() {
+ console.log("Student Answer:", JSON.stringify(answer));
+console.log("Correct Answer:", JSON.stringify(correctAnswer));
     if (answer.replace(/\s/g, "") === correctAnswer.replace(/\s/g, "")) {
       setFeedback("Correct!");
     } else {

@@ -29,6 +29,7 @@
   },
   "homepage": "https://github.com/zombieclinic/Mathbridge#readme",
   "dependencies": {
+    "@cortex-js/compute-engine": "^0.173.0",
     "bootstrap": "^5.3.9",
     "katex": "^0.19.1",
     "mathlive": "^0.111.4",

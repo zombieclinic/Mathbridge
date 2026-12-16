@@ -7,7 +7,7 @@ export function MathInput({ value, onChange }) {
       className="form-control fs-3"
       aria-label="Your Answer"
       value={value}
-      onInput={(event) => onChange(event.target.value)}
+      onInput={(event) => onChange(event.target.getValue("latex"))}
     />
   );
 }
