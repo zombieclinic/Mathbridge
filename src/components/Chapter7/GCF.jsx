@@ -4,10 +4,11 @@ import { MathDisplay } from "../MathDisplay.jsx";
 export function GCF() {
   const [question, setQuestion] = useState("24x^4+36x^2");
   const [answer, setAnswer] = useState("12x^2(2x^2+3)");
-  const [correctAnswer, setCorrectAnswer] = useState("12");
+  const [correctAnswer, setCorrectAnswer] = useState("12x^2(2x^2+3)");
   const [feedback, setFeedback] = useState("");
   const [hints, setHints] = useState([]);
   const [hintLevel, setHintLevel] = useState(0);
+  const [showSolution, setShowSolution] = useState(false);
 
   //step one find GCF
   function findGCF(a, b) {
@@ -66,16 +67,20 @@ export function GCF() {
     const term2 = formatTerm(newNumb2, letter, newExp2);
 
     setCorrectAnswer(`${gcf}(${term1}${operator}${term2})`);
-
+    const hintFormula = String.raw`
+  ${gcf}\left(
+    \frac{${formatTerm(numb1, letter, exp1)}}{${gcf}}
+    ${operator}
+    \frac{${formatTerm(numb2, letter, exp2)}}{${gcf}}
+  \right)`;
     setHints([
-  `Find the greatest common factor of ${numb1} and ${numb2}.`,
-  `Find the smallest exponent between ${exp1} and ${exp2}.`,
-  <span>
-    Divide both terms by {gcfNumber === 1 ? "" : gcfNumber}
-    {letter}
-    <sup>{gcfExponent === 1 ? "" : gcfExponent}</sup>.
-  </span>
-]);
+      `Find the greatest common factor of ${numb1} and ${numb2}.`,
+      `Find the smallest exponent between ${exp1} and ${exp2}.`,
+      <div>
+        Divide both terms by the GCF, which is <MathDisplay formula={gcf} />.
+        <MathDisplay formula={hintFormula} displayMode={true} />
+      </div>,
+    ]);
 
     setHintLevel(0);
 
@@ -84,10 +89,11 @@ export function GCF() {
     setQuestion(problem);
     setAnswer("");
     setFeedback("");
+    setShowSolution(false);
   }
 
   function checkAnswer() {
-    if (answer == correctAnswer) {
+    if (answer.replace(/\s/g, "") === correctAnswer.replace(/\s/g, "")) {
       setFeedback("Correct!");
     } else {
       setFeedback("Incorrect! Try again.");
@@ -103,7 +109,7 @@ export function GCF() {
   return (
     <div>
       <h3>Find the greatest common factor of:</h3>
-      
+
       <div>
         <MathDisplay formula={question} displayMode={true} />
         <form>
@@ -127,6 +133,12 @@ export function GCF() {
               Hint {index + 1}: {hint}
             </div>
           ))}
+          {showSolution && (
+            <div>
+              <strong>Correct Answer:</strong>
+              <MathDisplay formula={correctAnswer} displayMode={true} />
+            </div>
+          )}
           <div
             className="d-flex flex-wrap gap-2"
             role="group"
@@ -153,6 +165,13 @@ export function GCF() {
               disabled={hintLevel >= hints.length}
             >
               Hint
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setShowSolution(true)}
+            >
+              Show Answer
             </button>
           </div>
         </form>
