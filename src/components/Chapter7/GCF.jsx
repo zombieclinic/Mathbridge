@@ -49,7 +49,11 @@ export function GCF() {
     } while ((findGCF(numb1, numb2) === 1) !== isGcfOne);
 
     const exp1 = Math.floor(Math.random() * 5) + 1;
-    const exp2 = Math.floor(Math.random() * 5) + 1;
+    let exp2;
+    
+    do {
+      exp2 = Math.floor(Math.random() * 5) + 1;
+    } while (exp1 === exp2);
 
     const operators = "+-";
     const operator = operators[Math.floor(Math.random() * operators.length)];
