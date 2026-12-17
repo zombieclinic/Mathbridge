@@ -1,12 +1,16 @@
+import { ComputeEngine } from "@cortex-js/compute-engine";
 import { useState } from "react";
 import { MathDisplay } from "../MathDisplay.jsx";
 import { MathInput } from "../MathInput.jsx";
+
+const ce = new ComputeEngine();
 
 export function GCF() {
   const [question, setQuestion] = useState("24x^4+36x^2");
   const [answer, setAnswer] = useState("12x^2(2x^2+3)");
   const [correctAnswer, setCorrectAnswer] = useState("12x^2(2x^2+3)");
   const [feedback, setFeedback] = useState("");
+  const [feedbackType, setFeedbackType] = useState("");
   const [hints, setHints] = useState([
     "Find the greatest common factor of 24 and 36.",
     "Find the smallest exponent between 4 and 2.",
@@ -109,12 +113,26 @@ export function GCF() {
   }
 
   function checkAnswer() {
- console.log("Student Answer:", JSON.stringify(answer));
-console.log("Correct Answer:", JSON.stringify(correctAnswer));
-    if (answer.replace(/\s/g, "") === correctAnswer.replace(/\s/g, "")) {
+    if (answer.trim() === "") {
+      setFeedback("Please enter an answer before submitting.");
+      setFeedbackType("info");
+      return;
+    }
+
+    const student = ce.parse(answer); //converts a mathematical string into a object
+    const expected = ce.parse(correctAnswer);
+    const expandedStudent = ce.box(["Expand", student.json]).evaluate();
+    const expandedExpected = ce.box(["Expand", expected.json]).evaluate();
+
+    if (student.isSame(expected)) {
       setFeedback("Correct!");
+      setFeedbackType("success");
+    } else if (expandedStudent.isSame(expandedExpected)) {
+      setFeedback("Almost there! Try factoring further.");
+      setFeedbackType("warning");
     } else {
       setFeedback("Incorrect! Try again.");
+      setFeedbackType("danger");
     }
   }
 
@@ -138,7 +156,11 @@ console.log("Correct Answer:", JSON.stringify(correctAnswer));
 
             <MathInput value={answer} onChange={setAnswer} />
           </div>
-          <div>{feedback}</div>
+          {feedback && (
+            <div className={`alert alert-${feedbackType}`} role="alert">
+              {feedback}
+            </div>
+          )}
           {hints.slice(0, hintLevel).map((hint, index) => (
             <div key={index}>
               Hint {index + 1}: {hint}
