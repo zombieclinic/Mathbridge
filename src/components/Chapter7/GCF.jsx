@@ -9,6 +9,8 @@ for (const letter of letters) {
   ce.declare(letter, "real");
 }
 
+
+
 export function GCF() {
   const [question, setQuestion] = useState("24x^4+36x^2");
   const [answer, setAnswer] = useState("12x^2(2x^2+3)");
