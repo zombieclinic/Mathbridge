@@ -4,6 +4,10 @@ import { MathDisplay } from "../MathDisplay.jsx";
 import { MathInput } from "../MathInput.jsx";
 
 const ce = new ComputeEngine();
+const letters = "abcdfghjklmnopqrstuvwxyzABCDFGHJKLMNOPQRSTUVWXYZ"; //no e or i to advoid conflics with compute-engine
+for (const letter of letters) {
+  ce.declare(letter, "real");
+}
 
 export function GCF() {
   const [question, setQuestion] = useState("24x^4+36x^2");
@@ -53,7 +57,7 @@ export function GCF() {
     const gcfOneChance = 20; // Generates the chance of the gcf being 1
     const isGcfOne = Math.random() * 100 < gcfOneChance; // takes the percent * by a random num between 0 and 1
 
-    const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    
     const letter = letters[Math.floor(Math.random() * letters.length)]; //first takes a random num between 0 and 1 * by letters .length and rounds down
 
     let numb1;
@@ -120,6 +124,28 @@ export function GCF() {
     }
 
     const student = ce.parse(answer); //converts a mathematical string into a object
+    console.log("Student Answer:", JSON.stringify(answer));
+    console.log("Expected Answer:", JSON.stringify(correctAnswer));
+    console.log("MathJSON:", JSON.stringify(student.json));
+    console.log("Valid:", student.isValid);
+    console.log("Expected Valid:", ce.parse(correctAnswer).isValid);
+    if (!student.isValid) {
+      setFeedback("Please check your mathematical expression.");
+      setFeedbackType("info");
+      return;
+    }
+
+    const letter = question.match(/[a-zA-Z]/)[0];
+    const wrongCase =
+      letter === letter.toLowerCase()
+        ? letter.toUpperCase()
+        : letter.toLowerCase();
+    if (student.symbols.includes(wrongCase)) {
+      setFeedback(`Check your variable. Use ${letter}, not ${wrongCase}.`);
+      setFeedbackType("info");
+      return;
+    }
+
     const expected = ce.parse(correctAnswer);
     const expandedStudent = ce.box(["Expand", student.json]).evaluate();
     const expandedExpected = ce.box(["Expand", expected.json]).evaluate();
@@ -148,7 +174,12 @@ export function GCF() {
 
       <div>
         <MathDisplay formula={question} displayMode={true} />
-        <form>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            checkAnswer();
+          }}
+        >
           <div className="mb-3">
             <label htmlFor="answerInput" className="form-label">
               Your Answer
@@ -177,11 +208,7 @@ export function GCF() {
             role="group"
             aria-label="Practice controls"
           >
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={checkAnswer}
-            >
+            <button type="submit" className="btn btn-primary">
               Submit
             </button>
             <button

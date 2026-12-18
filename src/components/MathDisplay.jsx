@@ -11,6 +11,6 @@ export function MathDisplay({ formula, displayMode = false }) {
   const markup = { __html: html };
 
   return (
-    <span dangerouslySetInnerHTML={markup} />
+    <span  style={{ fontSize: "1.5em" }} dangerouslySetInnerHTML={markup} />
   );
 }
